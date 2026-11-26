@@ -18,7 +18,7 @@ const Certifications = () => {
 
   /* AOS */
   useEffect(() => {
-    AOS.init({ duration: 800, easing: "ease-out-cubic", once: false });
+    AOS.init({ duration: 800, once: false });
   }, []);
 
   /* Issuer filters */

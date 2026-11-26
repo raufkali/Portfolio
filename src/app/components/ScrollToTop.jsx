@@ -45,8 +45,8 @@ const ScrollToTop = () => {
             <div className="footer-brand">
               <span className="footer-brand-name">{personal.name}</span>
               <p className="footer-brand-tagline">
-                Software Engineer &amp; Full-Stack Developer building scalable
-                web and desktop applications.
+                Founder &amp; CEO of Problos · Software Engineer &amp; Tech
+                Entrepreneur from Badwan Bala, Dir Lower.
               </p>
             </div>
 

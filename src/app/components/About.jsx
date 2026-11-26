@@ -5,19 +5,17 @@ import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { portfolioData } from "../../../lib/portfolioData";
-import ThreeCanvasBg from "./ThreeCanvasBg";
 import "./About.css";
 
 const About = () => {
   useEffect(() => {
-    AOS.init({ duration: 800, easing: "ease-out-cubic", once: false });
+    AOS.init({ duration: 900, once: false });
   }, []);
 
   const { name, title, tagline } = portfolioData.personal;
 
   return (
     <section id="about" className="about-section">
-      <ThreeCanvasBg variant="hero" className="about-3d-bg" />
       <div className="container">
         <div className="row align-items-center min-vh-100 py-5">
           {/* =====================================================
@@ -85,14 +83,14 @@ const About = () => {
               <div className="about-portrait">
                 <Image
                   src="/images/profile.jpg"
-                  alt={`${name} — ${title}`}
+                  alt={`${name} — Founder & CEO of Problos, Software Engineer and Tech Entrepreneur from Badwan Bala, Dir Lower`}
                   className="about-portrait-photo"
                   width={360}
                   height={420}
                   priority
                 />
 
-                {/* Corner tag */}
+                {/* Corner tag — replaces pulsing badge */}
                 <div className="about-portrait-tag">
                   <span>Full Stack Dev</span>
                 </div>

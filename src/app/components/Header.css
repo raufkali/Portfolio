@@ -81,32 +81,6 @@
   opacity: 0.6;
 }
 
-/* React Three Fiber Low-Poly Robot Stage */
-.header-robot-stage,
-.header-robot-fallback {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  border-radius: 6px;
-  background: radial-gradient(circle at 50% 45%, rgba(15, 47, 80, 0.06), transparent 72%);
-  overflow: hidden;
-}
-
-.header-robot-stage canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.header-robot-fallback {
-  color: var(--navy, #0F2F50);
-  font-size: 18px;
-}
-
 
 /* ============================================================
    DESKTOP NAVIGATION
@@ -183,7 +157,7 @@
   gap: 10px;
 }
 
-/* CV Button — 3D beveled outline navy */
+/* CV Button — outline navy */
 .header-cv-btn {
   height: 38px;
   display: inline-flex;
@@ -192,10 +166,9 @@
   padding: 0 16px;
 
   border: 1px solid var(--navy, #0F2F50);
-  border-radius: 4px;
+  border-radius: var(--radius-sm, 0.25rem);
   color: var(--navy, #0F2F50);
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEF3F8 100%);
-  box-shadow: var(--shadow-3d-white);
+  background: #FFFFFF;
 
   text-decoration: none;
   font-family: var(--font-main, "Inter", sans-serif);
@@ -206,41 +179,25 @@
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 0.2s ease;
 }
 
 .header-cv-btn:hover {
-  background: linear-gradient(180deg, #174473 0%, #0F2F50 100%);
+  background: var(--navy, #0F2F50);
   color: #FFFFFF;
   border-color: var(--navy, #0F2F50);
-  box-shadow: var(--shadow-3d-white-hover);
-  transform: translateY(-2px);
-}
-
-.header-cv-btn:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-3d-white-active);
 }
 
 .header-cv-btn i {
   font-size: 11px;
-  opacity: 0.92;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.65));
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.header-cv-btn:hover i {
-  transform: translateY(1px);
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  opacity: 0.85;
 }
 
 .cv-btn-text {
   white-space: nowrap;
 }
 
-/* Contact Button — 3D extruded navy */
+/* Contact Button — solid navy */
 .header-contact {
   height: 38px;
   display: inline-flex;
@@ -249,10 +206,9 @@
   padding: 0 16px;
 
   border: 1px solid var(--navy, #0F2F50);
-  border-radius: 4px;
-  background: linear-gradient(180deg, #174473 0%, #0F2F50 100%);
+  border-radius: var(--radius-sm, 0.25rem);
+  background: var(--navy, #0F2F50);
   color: #FFFFFF !important;
-  box-shadow: var(--shadow-3d-navy);
 
   text-decoration: none;
   font-family: var(--font-main, "Inter", sans-serif);
@@ -262,37 +218,27 @@
 
   transition:
     background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 0.2s ease;
 }
 
 .header-contact:hover {
-  background: linear-gradient(180deg, #1E548A 0%, #143D66 100%);
+  background: var(--navy-light, #1A4A7A);
   border-color: var(--navy-light, #1A4A7A);
   color: #FFFFFF !important;
-  box-shadow: var(--shadow-3d-navy-hover);
-  transform: translateY(-2px);
-}
-
-.header-contact:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-3d-navy-active);
 }
 
 .contact-arrow {
-  font-size: 13px;
-  text-shadow: 0 2px 0 rgba(5, 16, 30, 0.5);
+  font-size: 12px;
   transition: transform 0.2s ease;
 }
 
 .header-contact:hover .contact-arrow {
-  transform: translate(2px, -2px) scale(1.1);
+  transform: translate(2px, -2px);
 }
 
 
 /* ============================================================
-   MOBILE TOGGLE BUTTON — 3D KEYCAP
+   MOBILE TOGGLE BUTTON
    ============================================================ */
 
 .menu-toggle {
@@ -307,28 +253,16 @@
   gap: 6px;
 
   border: 1px solid var(--navy, #0F2F50);
-  border-radius: 4px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEF3F8 100%);
+  border-radius: var(--radius-sm, 0.25rem);
+  background: #FFFFFF;
   color: var(--navy, #0F2F50);
-  box-shadow: var(--shadow-3d-white);
   cursor: pointer;
 
-  transition:
-    background-color 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .menu-toggle:hover {
-  background: linear-gradient(180deg, #174473 0%, #0F2F50 100%);
-  color: #FFFFFF;
-  box-shadow: var(--shadow-3d-white-hover);
-  transform: translateY(-1px);
-}
-
-.menu-toggle:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-3d-white-active);
+  background: var(--surface-hover, #F5F7FA);
 }
 
 .menu-toggle span {
@@ -388,15 +322,13 @@
 
   background: #FFFFFF;
   border-left: 1px solid var(--navy, #0F2F50);
-  box-shadow: -16px 0 42px rgba(10, 31, 54, 0.24);
 
-  transform-origin: right center;
-  transform: perspective(1200px) translate3d(100%, 0, -40px) rotateY(-12deg);
+  transform: translateX(100%);
   visibility: hidden;
 
   transition:
-    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.38s ease;
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.32s ease;
 
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -404,7 +336,7 @@
 }
 
 .mobile-navigation-open {
-  transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
+  transform: translateX(0);
   visibility: visible;
 }
 
@@ -457,28 +389,16 @@
   justify-content: center;
 
   border: 1px solid var(--navy, #0F2F50);
-  border-radius: 4px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEF3F8 100%);
+  border-radius: var(--radius-sm, 0.25rem);
+  background: #FFFFFF;
   color: var(--navy, #0F2F50);
-  box-shadow: var(--shadow-3d-white);
   cursor: pointer;
 
-  transition:
-    background-color 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .mobile-close:hover {
-  background: linear-gradient(180deg, #174473 0%, #0F2F50 100%);
-  color: #FFFFFF;
-  box-shadow: var(--shadow-3d-white-hover);
-  transform: translateY(-1px);
-}
-
-.mobile-close:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-3d-white-active);
+  background: var(--surface-hover, #F5F7FA);
 }
 
 .mobile-close span {
@@ -561,14 +481,13 @@
 
 .mobile-nav-arrow {
   font-size: 14px;
-  opacity: 0.55;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 3px rgba(15, 47, 80, 0.18);
+  opacity: 0.4;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .mobile-nav-link:hover .mobile-nav-arrow {
-  opacity: 1;
-  transform: translate(2px, -2px) scale(1.1);
+  opacity: 0.9;
+  transform: translate(2px, -2px);
 }
 
 
@@ -590,7 +509,7 @@
   justify-content: center;
   gap: 8px;
 
-  border-radius: 4px;
+  border-radius: var(--radius-sm, 0.25rem);
   text-decoration: none;
   font-family: var(--font-main, "Inter", sans-serif);
   font-size: 13px;
@@ -600,48 +519,30 @@
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 0.2s ease;
 }
 
 .mobile-cv-btn {
   border: 1px solid var(--navy, #0F2F50);
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEF3F8 100%);
+  background: #FFFFFF;
   color: var(--navy, #0F2F50);
-  box-shadow: var(--shadow-3d-white);
 }
 
 .mobile-cv-btn:hover {
-  background: linear-gradient(180deg, #174473 0%, #0F2F50 100%);
+  background: var(--navy, #0F2F50);
   color: #FFFFFF;
-  box-shadow: var(--shadow-3d-white-hover);
-  transform: translateY(-2px);
-}
-
-.mobile-cv-btn:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-3d-white-active);
 }
 
 .mobile-contact-btn {
   border: 1px solid var(--navy, #0F2F50);
-  background: linear-gradient(180deg, #174473 0%, #0F2F50 100%);
+  background: var(--navy, #0F2F50);
   color: #FFFFFF !important;
-  box-shadow: var(--shadow-3d-navy);
 }
 
 .mobile-contact-btn:hover {
-  background: linear-gradient(180deg, #1E548A 0%, #143D66 100%);
+  background: var(--navy-light, #1A4A7A);
   border-color: var(--navy-light, #1A4A7A);
   color: #FFFFFF !important;
-  box-shadow: var(--shadow-3d-navy-hover);
-  transform: translateY(-2px);
-}
-
-.mobile-contact-btn:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-3d-navy-active);
 }
 
 
@@ -703,12 +604,6 @@
     padding: 0 16px;
   }
 
-  .header-robot-stage,
-  .header-robot-fallback {
-    width: 44px;
-    height: 44px;
-  }
-
   .brand-mark {
     font-size: 16px;
   }
@@ -729,35 +624,15 @@
 
 .nav-more-trigger {
   cursor: pointer;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEF3F8 100%);
-  border: 1px solid #C5D2E0;
-  border-radius: 4px;
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 2px 0 #C5D2E0;
+  background: transparent;
+  border: 0;
   font-family: inherit;
   gap: 6px;
-  padding: 6px 11px;
-  color: var(--navy, #0F2F50);
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
-}
-
-.nav-more-trigger:hover {
-  border-color: var(--navy, #0F2F50);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 3px 0 #0F2F50;
 }
 
 .nav-more-chevron {
   font-size: 9px;
-  opacity: 0.78;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  opacity: 0.6;
   transition: transform 0.2s ease;
 }
 
@@ -765,7 +640,7 @@
   transform: rotate(180deg);
 }
 
-/* Dropdown menu — 3D hinge unfold */
+/* Dropdown menu */
 .nav-more-menu {
   position: absolute;
   top: calc(100% + 10px);
@@ -775,9 +650,6 @@
   background: #FFFFFF;
   border: 1px solid var(--border, #E1E7ED);
   border-radius: var(--radius-sm, 0.25rem);
-  box-shadow:
-    0 14px 32px rgba(15, 47, 80, 0.14),
-    0 4px 0 rgba(15, 47, 80, 0.08);
 
   padding: 6px;
   display: flex;
@@ -786,19 +658,18 @@
 
   z-index: 1200;
 
-  transform-origin: top right;
-  animation: navMoreIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: navMoreIn 160ms ease both;
 }
 
 @keyframes navMoreIn {
   from {
     opacity: 0;
-    transform: perspective(700px) translate3d(0, -10px, -28px) rotateX(-16deg) scale(0.96);
+    transform: translateY(-4px);
   }
 
   to {
     opacity: 1;
-    transform: perspective(700px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    transform: translateY(0);
   }
 }
 

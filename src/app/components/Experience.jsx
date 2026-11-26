@@ -1,314 +1,278 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { useState, useCallback, useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
 import { portfolioData } from "../../../lib/portfolioData";
 import "./Experience.css";
 
+const ExperienceItemCard = ({ exp, index, total, isOpen, onToggle }) => {
+  const shouldReduceMotion = useReducedMotion();
+  const cardRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { stiffness: 220, damping: 24, mass: 0.6 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [4.5, -4.5]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-4.5, 4.5]);
+
+  const handlePointerMove = (e) => {
+    if (shouldReduceMotion || !cardRef.current) return;
+    setIsHovered(true);
+    const rect = cardRef.current.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handlePointerLeave = () => {
+    setIsHovered(false);
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const indexLabel = String(index + 1).padStart(2, "0");
+  const totalLabel = String(total).padStart(2, "0");
+  const panelId = `experience-details-${exp.id ?? index}`;
+  const headerId = `experience-trigger-${exp.id ?? index}`;
+
+  return (
+    <motion.li
+      className="exp-perspective-slot"
+      initial={
+        shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 }
+      }
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.45,
+        delay: Math.min(index * 0.06, 0.24),
+        ease: [0.16, 1, 0.3, 1],
+      }}
+    >
+      <motion.article
+        ref={cardRef}
+        className={`exp-item-card ${isOpen ? "exp-item-card-open" : ""}`}
+        style={
+          shouldReduceMotion || !isHovered
+            ? undefined
+            : {
+                rotateX,
+                rotateY,
+                transformStyle: "preserve-3d",
+              }
+        }
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+      >
+        {/* Subtle 3D top depth sheen */}
+        <div className="exp-3d-sheen" aria-hidden="true" />
+
+        <button
+          id={headerId}
+          type="button"
+          className="exp-trigger"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={() => onToggle(exp.id)}
+        >
+          <div className="exp-trigger-main">
+            <div className="exp-index-col" aria-hidden="true">
+              <span className="exp-index-num">{indexLabel}</span>
+              <span className="exp-index-total">/ {totalLabel}</span>
+            </div>
+
+            <div className="exp-summary-col">
+              <div className="exp-meta-line">
+                <span>{exp.type}</span>
+                <span aria-hidden="true">·</span>
+                <span>{exp.duration}</span>
+                {exp.location && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{exp.location}</span>
+                  </>
+                )}
+              </div>
+
+              <h3 className="exp-role-title">{exp.position}</h3>
+              <p className="exp-company-name">
+                <span className="exp-company-at" aria-hidden="true">
+                  @
+                </span>
+                {exp.company}
+              </p>
+            </div>
+          </div>
+
+          {/* Clear "View details" / "Hide details" indicator */}
+          <span
+            className={`exp-indicator ${
+              isOpen ? "exp-indicator-open" : ""
+            }`}
+          >
+            <span className="exp-indicator-label">
+              {isOpen ? "Hide details" : "View details"}
+            </span>
+            <motion.span
+              className="exp-indicator-icon"
+              aria-hidden="true"
+              animate={
+                shouldReduceMotion
+                  ? undefined
+                  : { rotateX: isOpen ? 180 : 0 }
+              }
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <i className="fas fa-chevron-down" />
+            </motion.span>
+          </span>
+        </button>
+
+        {/* Expandable 3D Fold-Unfold Details Panel (kept in DOM for SEO) */}
+        <motion.div
+          id={panelId}
+          role="region"
+          aria-labelledby={headerId}
+          aria-hidden={!isOpen}
+          className="exp-details-collapse"
+          initial={false}
+          animate={
+            isOpen
+              ? {
+                  height: "auto",
+                  opacity: 1,
+                  rotateX: 0,
+                }
+              : {
+                  height: 0,
+                  opacity: 0,
+                  rotateX: shouldReduceMotion ? 0 : -12,
+                }
+          }
+          transition={{
+            height: { duration: 0.36, ease: [0.16, 1, 0.3, 1] },
+            opacity: { duration: 0.24, ease: "easeOut" },
+            rotateX: { duration: 0.36, ease: [0.16, 1, 0.3, 1] },
+          }}
+          style={{
+            overflow: "hidden",
+            transformOrigin: "top center",
+            transformStyle: "preserve-3d",
+          }}
+        >
+          <div className="exp-details-inner">
+            <p className="exp-description">{exp.description}</p>
+
+            {Array.isArray(exp.responsibilities) &&
+              exp.responsibilities.length > 0 && (
+                <div className="exp-responsibilities-wrap">
+                  <span className="exp-responsibilities-heading">
+                    Key Responsibilities &amp; Deliverables
+                  </span>
+
+                  <ul className="exp-responsibilities-list">
+                    {exp.responsibilities.map((item, i) => (
+                      <li key={i}>
+                        <span className="exp-bullet" aria-hidden="true">
+                          →
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+          </div>
+        </motion.div>
+      </motion.article>
+    </motion.li>
+  );
+};
+
 const Experience = () => {
-  const { experience } = portfolioData;
-
-  const [current, setCurrent] = useState(0);
-  const [direction, setDirection] = useState("next");
-
-  const touchStartX = useRef(null);
-  const touchStartY = useRef(null);
-
-  const total = experience.length;
-
-  useEffect(() => {
-    AOS.init({
-      duration: 800,
-      easing: "ease-out-cubic",
-      once: false,
-    });
-  }, []);
-
-  const goTo = useCallback(
-    (index, dir = "next") => {
-      if (total === 0) return;
-
-      setDirection(dir);
-      setCurrent(((index % total) + total) % total);
-    },
-    [total],
+  const { experience = [] } = portfolioData;
+  const [openIds, setOpenIds] = useState(() =>
+    experience.length > 0 ? [experience[0].id] : [],
   );
 
-  const handleNext = useCallback(() => {
-    goTo(current + 1, "next");
-  }, [current, goTo]);
+  const toggleItem = useCallback((id) => {
+    setOpenIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  }, []);
 
-  const handlePrev = useCallback(() => {
-    goTo(current - 1, "prev");
-  }, [current, goTo]);
+  const allExpanded =
+    experience.length > 0 && openIds.length === experience.length;
 
-  /* ---------------------------------------------------------
-     KEYBOARD NAVIGATION
-  --------------------------------------------------------- */
-  useEffect(() => {
-    const handleKey = (e) => {
-      if (e.key === "ArrowRight") handleNext();
-      if (e.key === "ArrowLeft") handlePrev();
-    };
-
-    window.addEventListener("keydown", handleKey);
-
-    return () => {
-      window.removeEventListener("keydown", handleKey);
-    };
-  }, [handleNext, handlePrev]);
-
-  /* ---------------------------------------------------------
-     TOUCH / SWIPE
-  --------------------------------------------------------- */
-  const onTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-  };
-
-  const onTouchEnd = (e) => {
-    if (touchStartX.current === null || touchStartY.current === null) {
-      return;
+  const toggleAll = () => {
+    if (allExpanded) {
+      setOpenIds([]);
+    } else {
+      setOpenIds(experience.map((exp) => exp.id));
     }
-
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-
-    const deltaY = e.changedTouches[0].clientY - touchStartY.current;
-
-    /*
-      Ignore vertical scrolling gestures.
-    */
-    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 45) {
-      if (deltaX < 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
-    }
-
-    touchStartX.current = null;
-    touchStartY.current = null;
   };
 
-  if (total === 0) return null;
-
-  /*
-    Returns the experience index that should appear
-    on the left/right side of the active card.
-  */
-  const getIndex = (offset) => {
-    return (((current + offset) % total) + total) % total;
-  };
-
-  const currentIndex = String(current + 1).padStart(2, "0");
-  const totalIndex = String(total).padStart(2, "0");
+  if (experience.length === 0) return null;
 
   return (
     <section id="experience" className="experience-section">
       <div className="container">
-        {/* =====================================================
-            SECTION HEADER
-        ===================================================== */}
-        <div className="experience-header" data-aos="fade-down">
-          <div className="experience-eyebrow">
-            <span className="eyebrow-rule" aria-hidden="true" />
+        <div className="experience-header-row">
+          <div className="experience-header">
+            <div className="experience-eyebrow">
+              <span className="eyebrow-rule" aria-hidden="true" />
+              <span className="eyebrow-text">Career Path</span>
+            </div>
 
-            <span className="eyebrow-text">Career Path</span>
+            <h2 className="experience-title">Work Experience</h2>
+
+            <p className="experience-subtitle">
+              Every engineering role, startup leadership milestone, and
+              full-stack delivery — select any role below to inspect
+              responsibilities and impact.
+            </p>
           </div>
 
-          <h2 className="experience-title">Work Experience</h2>
+          <div className="experience-toolbar">
+            <span className="experience-count-hint">
+              {experience.length} Roles · Click any section to view details
+            </span>
 
-          <p className="experience-subtitle">
-            Professional software development roles, engineering
-            responsibilities, and production impact.
-          </p>
-        </div>
-
-        {/* =====================================================
-            IPHONE STYLE CAROUSEL
-        ===================================================== */}
-        <div
-          className="experience-carousel"
-          data-aos="fade-up"
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
-        >
-          {/* Left preview */}
-          {total > 1 && (
             <button
               type="button"
-              className="experience-preview experience-preview-left"
-              onClick={handlePrev}
-              aria-label="Previous experience"
+              className="experience-toggle-all"
+              onClick={toggleAll}
             >
-              <div className="preview-index">
-                {String(getIndex(-1) + 1).padStart(2, "0")}
-              </div>
-
-              <div className="preview-line" />
-
-              <div className="preview-title">
-                {experience[getIndex(-1)].position}
-              </div>
+              {allExpanded ? "Collapse all" : "Expand all"}
             </button>
-          )}
-
-          {/* ===================================================
-              MAIN ACTIVE CARD
-          =================================================== */}
-          <article
-            key={current}
-            className={`experience-card experience-card-${direction}`}
-          >
-            {/* Top navigation row */}
-            <div className="experience-card-top">
-              <div className="experience-card-number">
-                <span>{currentIndex}</span>
-                <span className="number-divider">/</span>
-                <span>{totalIndex}</span>
-              </div>
-
-              <div className="experience-card-controls">
-                <button
-                  type="button"
-                  className="experience-arrow"
-                  onClick={handlePrev}
-                  aria-label="Previous experience"
-                  title="Previous"
-                >
-                  <i className="fas fa-arrow-left" aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  className="experience-arrow"
-                  onClick={handleNext}
-                  aria-label="Next experience"
-                  title="Next"
-                >
-                  <i className="fas fa-arrow-right" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            {/* Main content */}
-            <div className="experience-card-content">
-              <div className="experience-card-header">
-                <div className="experience-card-header-left">
-                  <span className="experience-label">POSITION</span>
-
-                  <h3 className="experience-position">
-                    {experience[current].position}
-                  </h3>
-
-                  <h4 className="experience-company">
-                    <span className="company-at" aria-hidden="true">
-                      @
-                    </span>
-
-                    {experience[current].company}
-                  </h4>
-                </div>
-
-                <div className="experience-card-header-right">
-                  <span className="experience-type">
-                    {experience[current].type}
-                  </span>
-
-                  <span className="experience-duration">
-                    <i className="far fa-calendar-alt" aria-hidden="true" />
-
-                    {experience[current].duration}
-                  </span>
-                </div>
-              </div>
-
-              {/* Description */}
-              <p className="experience-description">
-                {experience[current].description}
-              </p>
-
-              {/* Responsibilities */}
-              <div className="experience-responsibilities-wrap">
-                <span className="responsibilities-title">
-                  Key Responsibilities &amp; Deliverables
-                </span>
-
-                <ul className="experience-responsibilities">
-                  {experience[current].responsibilities.map((item, i) => (
-                    <li key={i}>
-                      <span className="exp-bullet" aria-hidden="true">
-                        →
-                      </span>
-
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Bottom progress */}
-            <div className="experience-card-footer">
-              <div className="experience-progress">
-                <span
-                  className="experience-progress-fill"
-                  style={{
-                    width: `${((current + 1) / total) * 100}%`,
-                  }}
-                />
-              </div>
-
-              <span className="experience-swipe-label">SWIPE TO EXPLORE</span>
-            </div>
-          </article>
-
-          {/* Right preview */}
-          {total > 1 && (
-            <button
-              type="button"
-              className="experience-preview experience-preview-right"
-              onClick={handleNext}
-              aria-label="Next experience"
-            >
-              <div className="preview-index">
-                {String(getIndex(1) + 1).padStart(2, "0")}
-              </div>
-
-              <div className="preview-line" />
-
-              <div className="preview-title">
-                {experience[getIndex(1)].position}
-              </div>
-            </button>
-          )}
-        </div>
-
-        {/* =====================================================
-            DOT NAVIGATION
-        ===================================================== */}
-        <div
-          className="experience-navigation"
-          role="tablist"
-          aria-label="Experience navigation"
-        >
-          <div className="experience-dots">
-            {experience.map((exp, i) => (
-              <button
-                key={exp.id}
-                type="button"
-                role="tab"
-                aria-selected={i === current}
-                aria-label={`Go to ${exp.position} at ${exp.company}`}
-                className={`experience-dot ${
-                  i === current ? "experience-dot-active" : ""
-                }`}
-                onClick={() => goTo(i, i > current ? "next" : "prev")}
-              />
-            ))}
           </div>
         </div>
+
+        <ol className="experience-list">
+          {experience.map((exp, index) => (
+            <ExperienceItemCard
+              key={exp.id ?? index}
+              exp={exp}
+              index={index}
+              total={experience.length}
+              isOpen={openIds.includes(exp.id)}
+              onToggle={toggleItem}
+            />
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -8,18 +8,18 @@
   bottom: 24px;
   z-index: 999;
 
-  animation: waIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: waIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes waIn {
   from {
     opacity: 0;
-    transform: perspective(600px) translate3d(0, 16px, -32px) rotateX(18deg) scale(0.92);
+    transform: translateY(8px);
   }
 
   to {
     opacity: 1;
-    transform: perspective(600px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -43,30 +43,25 @@
   letter-spacing: 0.02em;
 
   color: #FFFFFF;
-  background: linear-gradient(180deg, #174473 0%, #0F2F50 100%);
-  border: 1px solid #0A1F36;
-  border-radius: 5px;
+  background: var(--navy, #0F2F50);
+  border: 1px solid var(--navy, #0F2F50);
+  border-radius: var(--radius-sm, 0.25rem);
 
   cursor: pointer;
-  box-shadow: var(--shadow-3d-navy);
+  box-shadow: none;
 
   transition:
     background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 0.2s ease;
 }
 
 .wa-btn:hover {
-  background: linear-gradient(180deg, #1E548A 0%, #143D66 100%);
+  background: var(--navy-light, #1A4A7A);
   border-color: var(--navy-light, #1A4A7A);
-  box-shadow: var(--shadow-3d-navy-hover);
-  transform: translateY(-2px);
 }
 
 .wa-btn:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-3d-navy-active);
+  transform: translateY(1px);
 }
 
 .wa-btn:focus-visible {
@@ -75,31 +70,22 @@
 }
 
 
-/* Icon — 3D White Keycap */
+/* Icon */
 
 .wa-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
 
   color: var(--navy, #0F2F50);
-  background: linear-gradient(180deg, #FFFFFF 0%, #EAF0F6 100%);
-  border: 1px solid #B6C5D6;
-  border-radius: 4px;
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 2px 0 #9FB2C6;
+  background: #FFFFFF;
+  border-radius: var(--radius-sm, 0.25rem);
 
   font-size: 14px;
   line-height: 1;
-  transition: transform 0.2s ease;
-}
-
-.wa-btn:hover .wa-icon {
-  transform: scale(1.08) translateY(-1px);
 }
 
 

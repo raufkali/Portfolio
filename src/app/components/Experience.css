@@ -1,6 +1,6 @@
 /* ============================================================
-   EXPERIENCE — IPHONE STYLE PROGRAMMATIC CAROUSEL
-   NAVY + WHITE
+   EXPERIENCE — VERTICAL 3D EXPANDABLE SECTIONS
+   NAVY + WHITE EDITORIAL
    ============================================================ */
 
 .experience-section {
@@ -12,38 +12,45 @@
 }
 
 .experience-section .container {
-  max-width: 1280px;
+  max-width: 1120px;
   position: relative;
   z-index: 1;
 }
 
-
 /* ============================================================
-   SECTION HEADER
+   HEADER & TOOLBAR
    ============================================================ */
 
+.experience-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
 .experience-header {
-  max-width: 680px;
-  margin-bottom: 44px;
+  max-width: 640px;
 }
 
 .experience-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-.eyebrow-rule {
+.experience-section .eyebrow-rule {
   width: 32px;
   height: 1px;
   display: inline-block;
   background: #0f2f50 !important;
 }
 
-.eyebrow-text {
+.experience-section .eyebrow-text {
   font-family: var(--font-main, "Inter", sans-serif);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -51,7 +58,7 @@
 }
 
 .experience-title {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-family: var(--font-display, "Amarante", serif);
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 400;
@@ -61,863 +68,378 @@
 }
 
 .experience-subtitle {
-  max-width: 600px;
   margin: 0;
   font-family: var(--font-main, "Inter", sans-serif);
-  font-size: clamp(0.9rem, 1.4vw, 1rem);
-  line-height: 1.75;
+  font-size: clamp(0.92rem, 1.4vw, 1rem);
+  line-height: 1.7;
   color: #5a6b7d;
 }
 
-
-/* ============================================================
-   MAIN CAROUSEL
-   ============================================================ */
-
-.experience-carousel {
-  position: relative;
-  width: 100%;
-  min-height: 0;
-  /* ⬅️ was 560px */
-
-  display: grid;
-  grid-template-columns: 150px minmax(0, 860px) 150px;
-  align-items: stretch;
-  justify-content: center;
-  gap: 28px;
-
-  perspective: 1400px;
-  touch-action: pan-y;
-  user-select: none;
-}
-
-
-/* ============================================================
-   SIDE PREVIEWS
-   ============================================================ */
-
-.experience-preview {
-  position: relative;
-  width: 150px;
-  height: auto;
-  min-height: 220px;
-
+.experience-toolbar {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-
-  padding: 20px 16px;
-
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEF3F8 100%);
-  border: 1px solid #C5D2E0;
-  border-radius: 5px;
-  box-shadow: var(--shadow-3d-keycap);
-
-  color: #0f2f50 !important;
-  text-align: left;
-
-  cursor: pointer;
-  overflow: hidden;
-
-  opacity: 0.85;
-
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  align-items: flex-end;
+  gap: 10px;
 }
 
-.experience-preview:hover {
-  opacity: 1;
-  background: #ffffff;
-  border-color: #0f2f50 !important;
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 5px 0 #A5B8CC,
-    0 12px 24px rgba(15, 47, 80, 0.16);
-}
-
-.experience-preview-left:hover {
-  transform: translate(4px, -2px);
-}
-
-.experience-preview-right:hover {
-  transform: translate(-4px, -2px);
-}
-
-.experience-preview:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-3d-white-active);
-}
-
-.experience-preview::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 2px;
-  height: 100%;
-  background: #0f2f50 !important;
-}
-
-.experience-preview-left::after {
-  right: 0;
-}
-
-.experience-preview-right::after {
-  left: 0;
-}
-
-.preview-index {
-  font-family: var(--font-code, "Fira Code", monospace);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #0f2f50 !important;
-  opacity: 0.55;
-}
-
-.preview-line {
-  width: 24px;
-  height: 1px;
-  margin: 14px 0;
-  background: #0f2f50 !important;
-}
-
-.preview-title {
-  font-family: var(--font-display, "Amarante", serif);
-  font-size: 1rem;
-  line-height: 1.35;
-  color: #0f2f50 !important;
-
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-
-/* ============================================================
-   MAIN CARD
-   ============================================================ */
-
-.experience-card {
-  position: relative;
-  width: 100%;
-  min-height: 0;
-  /* ⬅️ was 540px — lets height follow content */
-
-  background: #ffffff;
-  border: 1px solid #0f2f50 !important;
-
-  overflow: hidden;
-
-  box-shadow:
-    0 12px 32px rgba(15, 47, 80, 0.07);
-
-  animation-fill-mode: both;
-  will-change: transform, opacity;
-}
-
-
-/* ============================================================
-   CARD TRANSITIONS — 3D PERSPECTIVE SWING
-   ============================================================ */
-
-.experience-card-next {
-  animation: experienceSlideNext 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.experience-card-prev {
-  animation: experienceSlidePrev 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes experienceSlideNext {
-  0% {
-    opacity: 0;
-    transform: perspective(1200px) translate3d(68px, 0, -90px) rotateY(-13deg) scale(0.95);
-  }
-
-  100% {
-    opacity: 1;
-    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
-  }
-}
-
-@keyframes experienceSlidePrev {
-  0% {
-    opacity: 0;
-    transform: perspective(1200px) translate3d(-68px, 0, -90px) rotateY(13deg) scale(0.95);
-  }
-
-  100% {
-    opacity: 1;
-    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
-  }
-}
-
-
-/* ============================================================
-   CARD TOP BAR
-   ============================================================ */
-
-.experience-card-top {
-  min-height: 56px;
-  /* ⬅️ was 70px */
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 0 28px;
-
-  border-bottom: 1px solid #e1e7ed;
-  background: #f5f7fa;
-}
-
-.experience-card-number {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-
+.experience-count-hint {
   font-family: var(--font-code, "Fira Code", monospace);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #0f2f50 !important;
+  font-weight: 600;
+  color: #5a6b7d;
+  font-variant-numeric: tabular-nums;
 }
 
-.experience-card-number span:first-child {
-  font-size: 0.96rem;
-}
-
-.number-divider {
-  opacity: 0.35;
-}
-
-.experience-card-controls {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-  width: auto;
-  gap: 8px;
-}
-
-
-/* ============================================================
-   ARROW BUTTONS
-   ============================================================ */
-
-.experience-arrow {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  padding: 0;
-
+.experience-toggle-all {
+  appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  border: 1px solid #0f2f50 !important;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEF3F8 100%);
-  color: #0f2f50 !important;
-  box-shadow: var(--shadow-3d-white);
-
+  min-height: 40px;
+  padding: 8px 18px;
+  font-family: var(--font-main, "Inter", sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #0f2f50;
+  background: #f5f7fa;
+  border: 1px solid #c9d6e3;
+  border-radius: var(--radius-sm, 0.25rem);
   cursor: pointer;
-
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
 
-.experience-arrow:hover {
-  background: linear-gradient(180deg, #174473 0%, #0F2F50 100%) !important;
-  color: #ffffff !important;
-  box-shadow: var(--shadow-3d-white-hover);
-  transform: translateY(-2px);
+.experience-toggle-all:hover {
+  background: #0f2f50;
+  border-color: #0f2f50;
+  color: #ffffff;
 }
-
-.experience-arrow:active {
-  transform: translateY(2px);
-  box-shadow: var(--shadow-3d-white-active);
-}
-
-.experience-arrow i {
-  font-size: 12px;
-}
-
 
 /* ============================================================
-   CARD CONTENT
+   3D STACKED EXPERIENCE LIST
    ============================================================ */
 
-.experience-card-content {
-  padding: 34px 44px 34px;
-  /* ⬅️ was 48px 58px 46px */
+.experience-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
+.exp-perspective-slot {
+  perspective: 1200px;
+}
+
+.exp-item-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e1e7ed;
+  border-radius: var(--radius-md, 0.375rem);
+  box-shadow: 0 2px 10px rgba(15, 47, 80, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    background-color 0.2s ease;
+  will-change: transform;
+}
+
+.exp-item-card:hover {
+  border-color: #9eb3c8;
+  box-shadow: 0 14px 32px rgba(15, 47, 80, 0.08);
+}
+
+.exp-item-card-open {
+  border-color: #0f2f50;
+  box-shadow: 0 16px 38px rgba(15, 47, 80, 0.09);
+}
+
+.exp-3d-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(245, 247, 250, 0.25) 45%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.exp-item-card:hover .exp-3d-sheen {
+  opacity: 1;
+}
 
 /* ============================================================
-   CARD HEADER
+   CLICKABLE TRIGGER HEADER
    ============================================================ */
 
-.experience-card-header {
+.exp-trigger {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 28px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exp-trigger-main {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-
-  gap: 32px;
-
-  padding-bottom: 20px;
-  /* ⬅️ was 28px */
-  margin-bottom: 20px;
-  /* ⬅️ was 28px */
-
-  border-bottom: 1px solid #e1e7ed;
-}
-
-.experience-card-header-left {
+  gap: 22px;
   min-width: 0;
   flex: 1;
 }
 
-.experience-label {
-  display: block;
-
-  margin-bottom: 8px;
-
+.exp-index-col {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding-top: 4px;
   font-family: var(--font-code, "Fira Code", monospace);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #0f2f50 !important;
-  opacity: 0.6;
-}
-
-.experience-position {
-  margin: 0 0 6px;
-
-  font-family: var(--font-display, "Amarante", serif);
-  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
-  font-weight: 400;
-  line-height: 1.15;
-
-  color: #0f2f50 !important;
-}
-
-.experience-company {
-  margin: 0;
-
-  font-family: var(--font-main, "Inter", sans-serif);
-  font-size: 0.86rem;
-  font-weight: 600;
-
-  color: #5a6b7d;
-}
-
-.company-at {
-  margin-right: 5px;
-  color: #0f2f50 !important;
-  font-weight: 700;
-}
-
-.experience-card-header-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
-.experience-type {
-  display: inline-flex;
-  align-items: center;
-
-  padding: 5px 10px;
-
-  font-family: var(--font-code, "Fira Code", monospace);
-  font-size: 0.6rem;
+.exp-index-num {
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-
-  color: #ffffff;
-  background: #0f2f50 !important;
-
-  border: 1px solid #0f2f50 !important;
+  color: #0f2f50;
 }
 
-.experience-duration {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+.exp-index-total {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8b9aab;
+}
 
+.exp-summary-col {
+  min-width: 0;
+  flex: 1;
+}
+
+.exp-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
   font-family: var(--font-main, "Inter", sans-serif);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 500;
-
   color: #5a6b7d;
-
-  white-space: nowrap;
 }
 
-.experience-duration i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
+.exp-meta-line span:first-child {
+  font-weight: 600;
+  color: #0f2f50;
+}
+
+.exp-role-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display, "Amarante", serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.2;
   color: #0f2f50 !important;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EDF2F7 100%);
-  border: 1px solid #C5D2E0;
-  border-radius: 4px;
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 2px 0 #C5D2E0;
-  font-size: 10px;
 }
 
-
-/* ============================================================
-   DESCRIPTION
-   ============================================================ */
-
-.experience-description {
-  max-width: 740px;
-
-  margin: 0 0 22px;
-  /* ⬅️ was 34px */
-
+.exp-company-name {
+  margin: 0;
   font-family: var(--font-main, "Inter", sans-serif);
-  font-size: 0.9rem;
-  line-height: 1.8;
-
+  font-size: 0.92rem;
+  font-weight: 600;
   color: #3d5064;
 }
 
+.exp-company-at {
+  margin-right: 5px;
+  color: #0f2f50;
+  font-weight: 700;
+}
 
 /* ============================================================
-   RESPONSIBILITIES
+   CLEAR "VIEW DETAILS" INDICATOR
    ============================================================ */
 
-.experience-responsibilities-wrap {
+.exp-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm, 0.25rem);
+  border: 1px solid #c9d6e3;
+  background: #f5f7fa;
+  color: #0f2f50;
+  font-family: var(--font-main, "Inter", sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.exp-trigger:hover .exp-indicator {
+  border-color: #0f2f50;
+  background: #edf1f6;
+}
+
+.exp-indicator-open {
+  background: #0f2f50 !important;
+  border-color: #0f2f50 !important;
+  color: #ffffff !important;
+}
+
+.exp-trigger:hover .exp-indicator-open {
+  background: #1a4a7a !important;
+  border-color: #1a4a7a !important;
+}
+
+.exp-indicator-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+/* ============================================================
+   EXPANDABLE 3D DETAILS PANEL
+   ============================================================ */
+
+.exp-details-collapse {
+  width: 100%;
+}
+
+.exp-details-inner {
+  padding: 20px 28px 28px 78px;
+  border-top: 1px solid #edf1f6;
+  background: #fafbfd;
+}
+
+.exp-description {
+  margin: 0 0 20px;
+  max-width: 78ch;
+  font-family: var(--font-main, "Inter", sans-serif);
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #3d5064;
+}
+
+.exp-responsibilities-wrap {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.responsibilities-title {
+.exp-responsibilities-heading {
   font-family: var(--font-code, "Fira Code", monospace);
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-
-  color: #0f2f50 !important;
+  color: #0f2f50;
 }
 
-.experience-responsibilities {
+.exp-responsibilities-list {
   list-style: none;
-
   margin: 0;
   padding: 0;
-
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  column-gap: 36px;
+  column-gap: 32px;
   row-gap: 10px;
 }
 
-.experience-responsibilities li {
+.exp-responsibilities-list li {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-
   font-family: var(--font-main, "Inter", sans-serif);
-  font-size: 0.83rem;
+  font-size: 0.88rem;
   line-height: 1.6;
-
   color: #3d5064;
 }
 
 .exp-bullet {
   flex-shrink: 0;
-
-  margin-top: 2px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EDF2F7 100%);
-  border: 1px solid #C5D2E0;
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 2px 0 #C5D2E0;
-  color: #0f2f50 !important;
-  font-size: 11px;
+  color: #0f2f50;
   font-weight: 700;
 }
 
-
 /* ============================================================
-   CARD FOOTER
+   RESPONSIVE
    ============================================================ */
 
-.experience-card-footer {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-
-  min-height: 40px;
-  /* ⬅️ was 46px */
-
-  padding: 0 28px;
-
-  border-top: 1px solid #e1e7ed;
-  background: #f5f7fa;
-}
-
-.experience-progress {
-  position: relative;
-
-  flex: 1;
-
-  height: 2px;
-
-  background: #e1e7ed;
-  overflow: hidden;
-}
-
-.experience-progress-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-
-  height: 100%;
-
-  background: #0f2f50 !important;
-
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.experience-swipe-label {
-  flex-shrink: 0;
-
-  font-family: var(--font-code, "Fira Code", monospace);
-  font-size: 0.54rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-
-  color: #5a6b7d;
-}
-
-
-/* ============================================================
-   DOT NAVIGATION
-   ============================================================ */
-
-.experience-navigation {
-  display: flex;
-  justify-content: center;
-
-  margin-top: 24px;
-}
-
-.experience-dots {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.experience-dot {
-  width: 9px;
-  height: 9px;
-
-  padding: 0;
-
-  background: #EEF3F8;
-  border: 1px solid #0f2f50 !important;
-
-  border-radius: 50%;
-  box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 2px 0 #B6C5D6;
-
-  cursor: pointer;
-
-  transition:
-    width 0.25s ease,
-    background-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
-}
-
-.experience-dot:hover {
-  background: #0f2f50 !important;
-  transform: translateY(-1px);
-}
-
-.experience-dot-active {
-  width: 26px;
-
-  border-radius: 12px;
-
-  background: linear-gradient(180deg, #174473 0%, #0F2F50 100%) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 2px 0 #07192D;
-}
-
-
-/* ============================================================
-   TABLET
-   ============================================================ */
-
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
   .experience-section {
-    padding: 80px 0;
+    padding: 76px 0;
   }
 
-  .experience-carousel {
-    grid-template-columns: 76px minmax(0, 1fr) 76px;
-    gap: 14px;
-  }
-
-  .experience-preview {
-    width: 76px;
-    min-height: 190px;
-    padding: 14px 9px;
-  }
-
-  .preview-title {
-    font-size: 0.8rem;
-  }
-
-  .experience-card-content {
-    padding: 30px 34px;
-  }
-
-  .experience-responsibilities {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-/* ============================================================
-   MOBILE — clean card controls (compact arrows & dots, no wide side buttons)
-   ============================================================ */
-
-@media (max-width: 767px) {
-  .experience-section {
-    padding: 68px 0 64px;
-  }
-
-  .experience-header {
-    margin-bottom: 32px;
-  }
-
-  .experience-title {
-    font-size: 2rem;
-  }
-
-  .experience-carousel {
-    display: block;
-    position: relative;
-    min-height: 0;
-    padding: 0;
-  }
-
-  .experience-card {
-    min-height: 0;
-  }
-
-  /* Hide wide side preview buttons on mobile — header arrows, swipe, and dots handle navigation cleanly */
-  .experience-preview {
-    display: none;
-  }
-
-  .experience-card-top {
-    min-height: 52px;
-    padding: 0 16px;
-  }
-
-  .experience-card-controls {
-    gap: 6px;
-  }
-
-  .experience-arrow {
-    width: 30px;
-    height: 30px;
-    flex: 0 0 30px;
-    min-width: 0;
-    box-shadow:
-      inset 0 1px 0 #FFFFFF,
-      0 2px 0 #B6C5D6,
-      0 4px 8px rgba(15, 47, 80, 0.12);
-  }
-
-  .experience-arrow i {
-    font-size: 11px;
-  }
-
-  .experience-dots {
-    gap: 7px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .experience-dot {
-    width: 8px;
-    height: 8px;
-  }
-
-  .experience-dot-active {
-    width: 18px;
-  }
-
-  /* ---- card content ---- */
-  .experience-card-content {
-    padding: 20px 18px 24px;
-  }
-
-  .experience-card-header {
-    flex-direction: column;
-    gap: 14px;
-
-    padding-bottom: 16px;
-    margin-bottom: 16px;
-  }
-
-  .experience-card-header-right {
+  .experience-toolbar {
     width: 100%;
-
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
   }
 
-  .experience-position {
-    font-size: 1.4rem;
-  }
-
-  .experience-description {
-    font-size: 0.85rem;
-    line-height: 1.7;
-    margin-bottom: 18px;
-  }
-
-  .experience-responsibilities {
+  .exp-responsibilities-list {
     grid-template-columns: 1fr;
-    row-gap: 9px;
-  }
-
-  .experience-responsibilities li {
-    font-size: 0.8rem;
-  }
-
-  .experience-card-footer {
-    min-height: 40px;
-    padding: 0 16px;
-  }
-
-  .experience-swipe-label {
-    display: none;
   }
 }
 
-
-/* ============================================================
-   SMALL MOBILE
-   ============================================================ */
-
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .experience-section {
-    padding: 58px 0;
+    padding: 64px 0;
   }
 
-  .experience-header {
-    margin-bottom: 28px;
-  }
-
-  .experience-eyebrow {
-    margin-bottom: 12px;
-  }
-
-  .experience-title {
-    font-size: 1.8rem;
-  }
-
-  .experience-subtitle {
-    font-size: 0.86rem;
-    line-height: 1.7;
-  }
-
-  .experience-card-top {
-    padding: 0 14px;
-  }
-
-  .experience-card-content {
-    padding: 18px 16px 20px;
-  }
-
-  .experience-position {
-    font-size: 1.3rem;
-  }
-
-  .experience-company {
-    font-size: 0.82rem;
-  }
-
-  .experience-card-header-right {
-    align-items: flex-start;
+  .exp-trigger {
     flex-direction: column;
-    gap: 8px;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
   }
 
-  .experience-description {
-    font-size: 0.83rem;
-    margin-bottom: 16px;
+  .exp-trigger-main {
+    gap: 14px;
+    width: 100%;
   }
 
-  .experience-responsibilities li {
-    font-size: 0.78rem;
+  .exp-indicator {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 44px;
   }
 
-  .experience-arrow {
-    width: 28px;
-    height: 28px;
-    flex: 0 0 28px;
+  .exp-details-inner {
+    padding: 18px 20px 22px;
   }
 
-  .experience-dot-active {
-    width: 16px;
-  }
-
-  .experience-card-footer {
-    padding: 0 14px;
+  .experience-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
-
-
-/* ============================================================
-   REDUCED MOTION
-   ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
-
-  .experience-card,
-  .experience-preview,
-  .experience-arrow,
-  .experience-dot,
-  .experience-progress-fill {
-    animation: none !important;
+  .exp-item-card,
+  .exp-indicator,
+  .experience-toggle-all {
     transition: none !important;
   }
 }
